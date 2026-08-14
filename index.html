@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f36f21">
+  <title>Emissor de Ordem de Serviço | HC4</title>
+  <meta name="description" content="Emissão local de Ordens de Serviço HC4 em PDF.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo-hc4.png" alt="Consórcio HC4">
+      <div>
+        <span class="eyebrow">Segurança e Saúde</span>
+        <h1>Emissor de Ordem de Serviço</h1>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="privacy"><span></span>Processamento local e privado</div>
+      <a class="model-button" href="dados/Base_de_Dados_Ordens_de_Servico.xlsx" download>Baixar modelo da base e lista <b>↓</b></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="workspace" aria-labelledby="upload-title">
+      <div class="section-heading">
+        <div class="step">01</div>
+        <div>
+          <h3 id="upload-title">Carregar base de dados</h3>
+          <p>Use um Excel completo ou solte juntos a lista de empregados e a base <b>BASE_OS</b>.</p>
+        </div>
+      </div>
+
+      <label class="dropzone" id="dropzone" for="fileInput" tabindex="0">
+        <input id="fileInput" type="file" accept=".xlsx" multiple>
+        <div class="drop-icon" aria-hidden="true">↥</div>
+        <strong>Arraste a planilha para cá</strong>
+        <span>ou clique para selecionar um ou mais arquivos .xlsx</span>
+        <small>A primeira aba com NOME, MATRÍCULA e FUNÇÃO será tratada como lista de empregados.</small>
+      </label>
+
+      <div class="status-grid" id="statusGrid">
+        <article class="status-card">
+          <span>Base de funções</span>
+          <strong id="baseCount">—</strong>
+          <small id="baseStatus">Aguardando arquivo</small>
+        </article>
+        <article class="status-card">
+          <span>Empregados</span>
+          <strong id="employeeCount">—</strong>
+          <small id="employeeStatus">Aguardando arquivo</small>
+        </article>
+        <article class="status-card accent">
+          <span>Funções não localizadas</span>
+          <strong id="missingCount">—</strong>
+          <small id="missingStatus">A conferência será automática</small>
+        </article>
+      </div>
+      <div id="fileSummary" class="file-summary" hidden></div>
+    </section>
+
+    <section class="workspace" aria-labelledby="generate-title">
+      <div class="section-heading">
+        <div class="step">02</div>
+        <div>
+          <h3 id="generate-title">Conferir e emitir</h3>
+          <p>Somente os empregados com função reconhecida serão processados.</p>
+        </div>
+      </div>
+
+      <div class="review-panel">
+        <div id="emptyState" class="empty-state">
+          <span>HC4</span>
+          <p>Os resultados da conferência aparecerão aqui.</p>
+        </div>
+        <div id="reviewContent" hidden>
+          <div class="review-head">
+            <div><strong id="readyCount">0</strong><span>OS prontas</span></div>
+            <button id="toggleMissing" class="text-button" type="button">Ver inconsistências</button>
+          </div>
+          <div id="readyPanel" class="ready-panel"></div>
+          <div id="missingPanel" class="missing-panel" hidden></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="clearButton" class="button ghost" type="button">Limpar dados salvos</button>
+        <button id="generateButton" class="button primary" type="button" disabled>
+          <span>Gerar ordens de serviço</span><b>→</b>
+        </button>
+      </div>
+      <div id="progress" class="progress" hidden>
+        <div><span id="progressBar"></span></div>
+        <p id="progressText">Preparando arquivos…</p>
+      </div>
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>CONSÓRCIO HC4</span>
+    <span>Emissor local de documentos • dados armazenados somente neste navegador</span>
+    <span class="developer-credit">Desenvolvido por Pedro Andrade</span>
+  </footer>
+
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
